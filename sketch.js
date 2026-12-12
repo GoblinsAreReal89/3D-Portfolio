@@ -61,7 +61,8 @@ async function setup(){
 //Textures in last room, they're applied to the generic sign model
     GenuinePic = await loadImage('/Assets/Textures/GenuinePortrait.png');
     SignBluejaminTexture = await loadImage('/Assets/Textures/drive-download-20261209T161653Z-1-001/BluejaminTextureSign.png');
-    
+    ProjectStatementTexture = await loadImage('/Assets/Textures/ProjectStatementTexture.png');
+
 
     
 
@@ -199,7 +200,7 @@ function draw(){
     translate(90, -8.65, 20);               //Sousaphone model
     rotateY(-2.1)
     texture(SousaTexture);
-    scale(3)
+    scale(3.3)
     model(SousaModel);
     pop();
     
@@ -231,6 +232,16 @@ function draw(){
     rotateY(3.14159);
     texture(GenuinePic);
     scale(10)
+    model(SignGrassModel);                  //large sign with my face on it
+    pop();
+
+
+    push();
+    rotate(3.14159);
+    translate(-265, +6.65, -140);
+    rotateY(3.14159);
+    texture(ProjectStatementTexture);
+    scale(14.5)
     model(SignGrassModel);                  //large sign with my face on it
     pop();
 
