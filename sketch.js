@@ -11,39 +11,62 @@ let playerX = 265;
 let playerZ = 245;
 
 async function setup(){
+    noStroke()
     stroke(0,0) // No stroke doesn't work on the models, so they are just invisible
 
-    //Loading and texturing the environment, then the render painting in the first room
-	  galleryMesh = await loadModel('/Assets/Models/SimplifiedGallery.obj',true);
-    galleryTexture = await loadImage('/assets/Textures/GalleryTexture.png');
+//Loading and texturing the building
+	galleryMesh = await loadModel('/Assets/Models/SimplifiedGallery.obj',true);
+    galleryTexture = await loadImage('/assets/Textures/GalleryBake.png');
 
 
+//Render and Tutorial Texture in first room
     CastleWallsRenderMesh = await loadModel('/Assets/Models/CastleWallsRender.obj',true);
     CastleRenderTexture = await loadImage('/Assets/Textures/ExperimentWithOnly1Texture.png');
+    
+        //Signs 
+    TutorialTexture = await loadImage('/Assets/Textures/ArrowTutorialSign.png');
+    IntroTexture = await loadImage("/Assets/Textures/IntroTextUVs.png");
+    WideSign = await loadModel("/Assets/Models/SignWide.obj");
 
-    CastleModelMesh = await loadModel('/Assets/Models/CastleWithPodium.obj',true);
 
+
+
+//Many models and textures in second room
     GrasshopperMesh = await loadModel('/Assets/Models/GrasshopperRe-Export.obj');
     GrasshopperTexture = await loadImage('/Assets/Textures/defaultMat_BaseColorGRASSHOPPER.png');
+
+    ColumnsMesh = await loadModel('/Assets/Models/Columnobj.obj');
+    ColumnsTexture = await loadImage('/Assets/Textures/ColumnBake.png');
+
 
     ChilhowieRenderModel = await loadModel('/Assets/Models/ChangedChilhowieRender.obj');
     ChilhowieRenderTexture = await loadImage('/Assets/Textures/ResizedChilhowie.png');    
 
+    TechnicianModel = await loadModel('/Assets/Models/Technician0001.obj');
+    TechnicianTexture = await loadImage('/Assets/Textures/TechnicianTexture.png');
+
     FrogModel = await loadModel('/Assets/Models/EvilSmallFrog.obj');
     FrogTexture = await loadImage('/Assets/Textures/defaultMat_BaseColorFROG.png');    
 
-
     SignGrassModel = await loadModel('/Assets/Models/SignBody.obj');
-    SignGrassTexture = await loadImage('/Assets/Textures/SignDefault.png');
+    SignGrassTexture = await loadImage('/Assets/Textures/SignDefault.png'); //Generic sign model, decently important, re-used a lot
+    
+    SousaModel = await loadModel('/Assets/Models/SousaFixed.obj');
+    SousaTexture = await loadImage('/Assets/Textures/BakedSousa.png');
 
-    SousaModel = await loadModel('/Assets/Models/SousaUV.obj');
-    SousaTexture = await loadImage('/Assets/Textures/SousaTexture.png');
-
-    ProbBrokenCrabModel = await loadModel('/Assets/Models/CrabMaybe.obj')
-    CrabTexture = await loadImage('/Assets/Textures/CrabTexture.png');
+    ProbBrokenCrabModel = await loadModel('/Assets/Models/CrabFixed.obj');
+    CrabTexture = await loadImage('/Assets/Textures/CrabFixedTexture.png');
 
 
-	createCanvas(900, 600,WEBGL); //Window is small to allow other things on screen and so the arrow keys wont scroll the page
+//Textures in last room, they're applied to the generic sign model
+    GenuinePic = await loadImage('/Assets/Textures/GenuinePortrait.png');
+    SignBluejaminTexture = await loadImage('/Assets/Textures/drive-download-20261209T161653Z-1-001/BluejaminTextureSign.png');
+    
+
+    
+
+
+	createCanvas(800, 600,WEBGL); //Window is small to allow other things on screen and so the arrow keys wont scroll the page
 	background(50, 90, 190); // Blue background, visible above the gallery and out of bounds
 	
 
@@ -68,7 +91,7 @@ function draw(){
 	// Now move to player's position.
 	translate(px, py, pz);
 	
-    //Gallery Environment itself
+//Gallery Environment itself
     push();
     rotate(3.14159);
     scale(3, 3, 3);
@@ -77,7 +100,11 @@ function draw(){
     model(galleryMesh);
     pop();
 
-    //Castle Wall render in first room
+    
+    
+    
+//FIRST ROOM
+    //Render of early work
     push();
     rotate(3.14159);
     scale(.4, .4, .4);
@@ -86,72 +113,131 @@ function draw(){
     model(CastleWallsRenderMesh);
     pop();
 
-    //Castle Wall model in first room 
     push();
     rotate(3.14159);
-    scale(.2, .2, .2);
-    translate(-458, -85, +1255);
-    model(CastleModelMesh);
+    translate(-55, -2.65, +280);
+    texture(TutorialTexture); //Basic sign with info on it
+    scale(8)
+    model(SignGrassModel);
     pop();
 
-        
     push();
     rotate(3.14159);
-    scale(10,10,10);
-    translate(+25, -2, 10);
-    rotateY(2.7)
-    texture(GrasshopperTexture);
+    translate(-55, -14.65, +210);
+    rotateY(1.6);
+    texture(IntroTexture); //Basic sign with welcome text
+    scale(10)
+    model(WideSign);
+    pop();
+
+
+      
+    
+ //SECOND ROOM
+ 
+ 
+    push();
+    rotate(3.14159);
+    rotateY(3.14) //This swaps the coordinates
+    translate(-15, -2, -63);
+    scale(3.6,4.4,4);
+    texture(ColumnsTexture);            //Columns environment model
+    model(ColumnsMesh);
+    pop();
+
+    push();
+    rotate(3.14159);
+    scale(10);
+    translate(+25, -2, 18);
+    scale(1.8); //Scale affects the coordinates 
+    //so im scaling twice instead of rewriting
+    texture(GrasshopperTexture);            //Grasshopper model
     model(GrasshopperMesh);
     pop();
 
     push();
     rotate(3.14159);
+    translate(+280, -2.65, 110);            //Grasshopper info board
+    texture(SignGrassTexture);
+    scale(5)
+    model(SignGrassModel);
+    pop();
+
+    push();
+    //BEWARE: COORDINATES ARE FLIPPED
+    translate(-125, 16, 175);               //Crab model
+    scale(6)
+    rotateY(-1.4)
+    rotateZ(-.35)
+    texture(CrabTexture)
+    model(ProbBrokenCrabModel);
+    pop();
+    
+    push();
+    rotate(3.14159);
+    translate(170, -28, -40);
+    scale(40,40,40);
+    texture(TechnicianTexture);             //Technician Character from chilhowie project
+    model(TechnicianModel);
+    pop();
+
+    push();
+    rotate(3.14159);
     scale(15,15,15);
-    translate(+12, -2.65, +3);
-    rotateY(3.14159)
-    texture(ChilhowieRenderTexture);
+    translate(+8.8, -5.65, +5);
+    rotateY(3.14159);
+    rotateZ(-0.2);
+    //Same thing with scaling twice 
+    // instead of rewriting coordinates
+    scale(1.5)
+    texture(ChilhowieRenderTexture);        //Flat render of changed chilhowie project
     model(ChilhowieRenderModel);
     pop();
 
+    push();
+    rotate(3.14159);
+    translate(90, -8.65, 20);               //Sousaphone model
+    rotateY(-2.1)
+    texture(SousaTexture);
+    scale(3)
+    model(SousaModel);
+    pop();
     
     push();
     rotate(3.14159);
     translate(+210, -35.65, -120);
     rotateY(2.1)
     scale(8,8,8);
-    texture(FrogTexture);
+    texture(FrogTexture);                   //Frog gargoyle
     model(FrogModel);
     pop();
     
-    
+
+
+//THIRD ROOM
     push();
     rotate(3.14159);
-    translate(+290, -2.65, +40);
-    texture(SignGrassTexture);
-    scale(3)
+    translate(-35, -2.65, -210);
+    texture(SignBluejaminTexture);          //Basic sign with blue benjamin on it
+    scale(8)
     model(SignGrassModel);
     pop();
 
 
-    push();
-    rotate(3.14159);
-    translate(90, -8.65, 20);
-    rotateY(-2.1)
-    texture(SousaTexture);
-    scale(3)
-    model(SousaModel);
-    pop();
-
 
     push();
     rotate(3.14159);
-    translate(230, -34, 180);
-    rotateY(1)
-    scale(8)
-    texture(CrabTexture)
-    model(ProbBrokenCrabModel);
+    translate(-265, +6.65, -210);
+    rotateY(3.14159);
+    texture(GenuinePic);
+    scale(10)
+    model(SignGrassModel);                  //large sign with my face on it
     pop();
+
+
     
+
+
 }
 
 
@@ -253,21 +339,32 @@ function MapSketch(p) {
 
     }
 
-    /*
-function Decoder(t) {
-t.setup = async function (){
-t.createCanvas(300,300);
-t.fill(100);
-t.rect(0, 0, 300, 300);
+    
+function Decoder(p) { //Unused right now
+    p.setup = async function (){ //Normal setup things, declaring variables and assigning backgrounds
+    p.createCanvas(300,300);
+    p.fill(120);
+    p.rect(0, 0, 300, 300);
+    p.Numpad = await p.loadImage("/Assets/Textures/Numpad.png")
+    p.TextCode = String("XXXX")
+    p.textSize(50)
+    p.fill(0,255,0)
+    p.text(p.TextCode,82,40)
 }
-draw = async function (){
-t.fill(100);
-t.rect(0, 0, 300, 300);
+        p.draw = async function (){ //This is loading the numpad picture and the background
+        p.fill(120);
+        p.rect(0, 0, 300, 300);
+        p.image(p.Numpad,25,55,250,250)
+        p.fill(0,255,0)
+        p.text(p.TextCode,82,40)
+        }
 }
-}
-    */
 
 // Run second p5 instance
 new p5(MapSketch);
 
-//new p5(Decoder);
+//new p5(Decoder); Commenting this out because it's not neccessary
+
+
+
+//TO RESEARCH: input field html, check input test against passphrase
