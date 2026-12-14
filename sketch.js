@@ -42,20 +42,24 @@ async function setup(){
     ChilhowieRenderModel = await loadModel('/Assets/Models/ChangedChilhowieRender.obj');
     ChilhowieRenderTexture = await loadImage('/Assets/Textures/ResizedChilhowie.png');    
 
+    ChilhowieStatement = await loadImage('/Assets/Textures/ChangedChilhowieStatement.png');
+
     TechnicianModel = await loadModel('/Assets/Models/Technician0001.obj');
     TechnicianTexture = await loadImage('/Assets/Textures/TechnicianTexture.png');
 
     FrogModel = await loadModel('/Assets/Models/EvilSmallFrog.obj');
     FrogTexture = await loadImage('/Assets/Textures/defaultMat_BaseColorFROG.png');    
 
-    SignGrassModel = await loadModel('/Assets/Models/SignBody.obj');
-    SignGrassTexture = await loadImage('/Assets/Textures/SignDefault.png'); //Generic sign model, decently important, re-used a lot
+    TallSign = await loadModel('/Assets/Models/SignBody.obj');
+    SquareSign = await loadModel('/Assets/Models/SignBasic.obj');
+    GrasshopperStatement = await loadImage('/Assets/Textures/GrasshopperTextTemp.png'); //Generic sign model, decently important, re-used a lot
     
     SousaModel = await loadModel('/Assets/Models/SousaFixed.obj');
     SousaTexture = await loadImage('/Assets/Textures/BakedSousa.png');
 
     ProbBrokenCrabModel = await loadModel('/Assets/Models/CrabFixed.obj');
     CrabTexture = await loadImage('/Assets/Textures/CrabFixedTexture.png');
+    CrabStatement = await loadImage('/Assets/Textures/CrabStatement.png')
 
 
 //Textures in last room, they're applied to the generic sign model
@@ -119,7 +123,7 @@ function draw(){
     translate(-55, -2.65, +280);
     texture(TutorialTexture); //Basic sign with info on it
     scale(8)
-    model(SignGrassModel);
+    model(TallSign);
     pop();
 
     push();
@@ -146,24 +150,8 @@ function draw(){
     model(ColumnsMesh);
     pop();
 
-    push();
-    rotate(3.14159);
-    scale(10);
-    translate(+25, -2, 18);
-    scale(1.8); //Scale affects the coordinates 
-    //so im scaling twice instead of rewriting
-    texture(GrasshopperTexture);            //Grasshopper model
-    model(GrasshopperMesh);
-    pop();
 
-    push();
-    rotate(3.14159);
-    translate(+280, -2.65, 110);            //Grasshopper info board
-    texture(SignGrassTexture);
-    scale(5)
-    model(SignGrassModel);
-    pop();
-
+    
     push();
     //BEWARE: COORDINATES ARE FLIPPED
     translate(-125, 16, 175);               //Crab model
@@ -173,27 +161,66 @@ function draw(){
     texture(CrabTexture)
     model(ProbBrokenCrabModel);
     pop();
-    
+
     push();
     rotate(3.14159);
-    translate(170, -28, -40);
+    translate(+185, 4, 220);            //Crab info board
+    rotateY(-1.55)
+    texture(CrabStatement);
+    scale(16.5)
+    model(SquareSign);
+    pop();
+    
+
+    push();
+    rotate(3.14159);
+    scale(10);
+    translate(+25, -2, 13);
+    scale(1.8); //Scale affects the coordinates 
+    //so im scaling twice instead of rewriting
+    texture(GrasshopperTexture);                //Grasshopper model
+    model(GrasshopperMesh);
+    pop();
+
+    push();
+    rotate(3.14159);
+    translate(+295, 4, 100);                    //Grasshopper info board
+    texture(GrasshopperStatement);
+    scale(16.5)
+    model(SquareSign);
+    pop();
+
+    push();
+    rotate(3.14159);
+    translate(170, -28, -80);
     scale(40,40,40);
-    texture(TechnicianTexture);             //Technician Character from chilhowie project
+    texture(TechnicianTexture);                   //Technician Character from chilhowie project
     model(TechnicianModel);
     pop();
 
     push();
     rotate(3.14159);
     scale(15,15,15);
-    translate(+8.8, -5.65, +5);
+    translate(+8.8, -5.65, +2);
     rotateY(3.14159);
     rotateZ(-0.2);
     //Same thing with scaling twice 
     // instead of rewriting coordinates
     scale(1.5)
-    texture(ChilhowieRenderTexture);        //Flat render of changed chilhowie project
+    texture(ChilhowieRenderTexture);            //Flat render of changed chilhowie project
     model(ChilhowieRenderModel);
     pop();
+
+    
+    push();
+    rotate(3.14159);
+    translate(+295, -2, 25);                    //Chilhowie statement
+    texture(ChilhowieStatement);
+    scale(16.5)
+    model(SquareSign);
+    pop();
+
+    
 
     push();
     rotate(3.14159);
@@ -206,7 +233,7 @@ function draw(){
     
     push();
     rotate(3.14159);
-    translate(+210, -35.65, -120);
+    translate(+200, -35.65, -120);
     rotateY(2.1)
     scale(8,8,8);
     texture(FrogTexture);                   //Frog gargoyle
@@ -221,7 +248,7 @@ function draw(){
     translate(-35, -2.65, -210);
     texture(SignBluejaminTexture);          //Basic sign with blue benjamin on it
     scale(8)
-    model(SignGrassModel);
+    model(TallSign);
     pop();
 
 
@@ -232,7 +259,7 @@ function draw(){
     rotateY(3.14159);
     texture(GenuinePic);
     scale(10)
-    model(SignGrassModel);                  //large sign with my face on it
+    model(TallSign);                  //large sign with my face on it
     pop();
 
 
@@ -242,7 +269,7 @@ function draw(){
     rotateY(3.14159);
     texture(ProjectStatementTexture);
     scale(14.5)
-    model(SignGrassModel);                  //large sign with my face on it
+    model(TallSign);                  //large sign with my face on it
     pop();
 
 
